@@ -1,0 +1,31 @@
+# Environment files and local secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.secret
+
+# Binaries and build artifacts
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+bin/
+dist/
+eventease
+
+# Go test and coverage artifacts
+*.test
+*.out
+coverage.txt
+
+# IDE / OS temporary files
+.vscode/
+.idea/
+*.swp
+*.swo
+Thumbs.db
+.DS_Store
+

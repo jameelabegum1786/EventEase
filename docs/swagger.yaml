@@ -1,0 +1,307 @@
+basePath: /
+definitions:
+  models.ErrorResponse:
+    properties:
+      message:
+        example: Event not found
+        type: string
+      success:
+        example: false
+        type: boolean
+    type: object
+  models.Event:
+    properties:
+      capacity:
+        example: 200
+        type: integer
+      category:
+        example: Technology
+        type: string
+      created_at:
+        example: "2026-12-22T12:00:00Z"
+        type: string
+      description:
+        example: A conference about Artificial Intelligence and emerging technologies
+        type: string
+      event_date:
+        example: "2027-01-15T10:00:00Z"
+        type: string
+      id:
+        example: 1
+        type: integer
+      location:
+        example: Hyderabad
+        type: string
+      price:
+        example: 499
+        type: number
+      title:
+        example: AI Technology Conference
+        type: string
+      updated_at:
+        example: "2026-12-22T12:00:00Z"
+        type: string
+    type: object
+  models.EventListResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/models.Event'
+        type: array
+      message:
+        example: Events retrieved successfully
+        type: string
+      success:
+        example: true
+        type: boolean
+    type: object
+  models.EventRequest:
+    properties:
+      capacity:
+        example: 200
+        type: integer
+      category:
+        example: Technology
+        type: string
+      description:
+        example: A conference about Artificial Intelligence and emerging technologies
+        type: string
+      event_date:
+        example: "2027-01-15T10:00:00Z"
+        type: string
+      location:
+        example: Hyderabad
+        type: string
+      price:
+        example: 499
+        type: number
+      title:
+        example: AI Technology Conference
+        type: string
+    type: object
+  models.EventResponse:
+    properties:
+      data:
+        $ref: '#/definitions/models.Event'
+      message:
+        example: Event created successfully
+        type: string
+      success:
+        example: true
+        type: boolean
+    type: object
+  models.HealthData:
+    properties:
+      database:
+        example: connected
+        type: string
+      status:
+        example: ok
+        type: string
+      timestamp:
+        example: "2026-12-22T12:00:00Z"
+        type: string
+    type: object
+  models.HealthResponse:
+    properties:
+      data:
+        $ref: '#/definitions/models.HealthData'
+      message:
+        example: EventEase API is running
+        type: string
+      success:
+        example: true
+        type: boolean
+    type: object
+  models.SuccessResponse:
+    properties:
+      data: {}
+      message:
+        example: Operation completed successfully
+        type: string
+      success:
+        example: true
+        type: boolean
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: REST API for managing events using Golang and PostgreSQL.
+  title: EventEase API
+  version: "1.0"
+paths:
+  /api/events:
+    get:
+      description: Retrieve all events stored in PostgreSQL ordered by event date
+        and ID.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.EventListResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Get All Events
+      tags:
+      - Events
+    post:
+      consumes:
+      - application/json
+      description: Create a new event record in PostgreSQL.
+      parameters:
+      - description: Event payload
+        in: body
+        name: event
+        required: true
+        schema:
+          $ref: '#/definitions/models.EventRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.EventResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Create Event
+      tags:
+      - Events
+  /api/events/{id}:
+    delete:
+      description: Delete an event by its numeric ID.
+      parameters:
+      - description: Event ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.SuccessResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Delete Event
+      tags:
+      - Events
+    get:
+      description: Retrieve a single event by its numeric ID.
+      parameters:
+      - description: Event ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.EventResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Get Event By ID
+      tags:
+      - Events
+    put:
+      consumes:
+      - application/json
+      description: Update an existing event by its numeric ID.
+      parameters:
+      - description: Event ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Updated event payload
+        in: body
+        name: event
+        required: true
+        schema:
+          $ref: '#/definitions/models.EventRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.EventResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Update Event
+      tags:
+      - Events
+  /health:
+    get:
+      description: Check whether the EventEase API and PostgreSQL database connection
+        are healthy.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/models.HealthResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/models.ErrorResponse'
+      summary: Health Check
+      tags:
+      - Health
+schemes:
+- http
+swagger: "2.0"
